@@ -119,6 +119,19 @@
   }
   .news .what { margin: 0; }
 
+  /* ---- experience ---- */
+  .exp { display: flex; flex-direction: column; gap: 18px; }
+  .exp-row { display: grid; grid-template-columns: 124px 1fr; gap: 22px; align-items: start; }
+  .exp-logo-col { display: flex; align-items: center; height: 1.6em; }
+  .exp-logo { width: 92px; height: auto; display: block; }
+  .exp-head {
+    margin: 0; display: flex; justify-content: space-between; align-items: baseline;
+    flex-wrap: wrap; gap: 2px 16px;
+  }
+  .exp-org { font-weight: 600; }
+  .exp-when { font-family: "IBM Plex Mono", monospace; font-size: .76rem; color: var(--muted); white-space: nowrap; }
+  .exp-meta { margin: 1px 0 0; color: var(--muted); font-size: .92rem; }
+
   /* ---- publications ---- */
   .pubs { display: flex; flex-direction: column; gap: 6px; }
   .pub {
@@ -186,6 +199,8 @@
     .news .when { padding-top: 0; }
     .pub { grid-template-columns: 1fr; }
     .pub .thumb-col { display: none; }
+    .exp-row { grid-template-columns: 1fr; gap: 6px; }
+    .exp-logo { width: 76px; }
   }
 </style>
 </head>
@@ -204,11 +219,11 @@
         deforms over time. The common thread is 3D that is both <strong>photorealistic and editable</strong>:
         something you can edit, animate, and control, not just watch.</p>
         <p>I'm a PhD candidate at <strong>Simon Fraser University</strong>, advised by
-        <a href="https://www.sfu.ca/~keli/">Ke Li</a>, and I'm finishing my PhD in 2026. Most recently I was
+        <a href="https://www.sfu.ca/~keli/">Ke Li</a>, and I'm finishing my PhD in 2027. Most recently I was
         a Research Scientist Intern at <strong>Meta Reality Labs</strong> (Codec Avatars), where I built a
         transformer-based decoder and a learned dynamics model that make loose clothing move naturally on
         full-body photoreal avatars. Earlier in my PhD I worked on neural rendering (PAPR) and on the IMLE
-        family of generative models. I'm on the research job market for 2026.</p>
+        family of generative models. I'm on the research job market for 2027.</p>
         <p>Outside of research, I'm passionate about inner exploration and understanding ourselves and the
         universe, and I'm happiest out in nature. I'm always open for a chat, so feel free to reach out.</p>
       </div>
@@ -224,7 +239,7 @@
 
   <!-- ============ NEWS ============ -->
   <section class="reveal" style="animation-delay:.08s">
-    <p class="eyebrow">News</p>
+    <p class="eyebrow">Recent News</p>
     <ul class="news" id="news"></ul>
   </section>
 
@@ -232,6 +247,12 @@
   <section class="reveal" style="animation-delay:.16s">
     <p class="eyebrow">Publications</p>
     <div class="pubs" id="pubs"></div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="reveal" style="animation-delay:.18s">
+    <p class="eyebrow">Experience</p>
+    <div class="exp" id="exp"></div>
   </section>
 
   <!-- ============ PATENTS ============ -->
@@ -248,8 +269,9 @@
 
 <script>
 /* =====================================================================
-   EDIT YOUR CONTENT HERE. Three lists: NEWS, PUBS and PATENTS.
+   EDIT YOUR CONTENT HERE. Four lists: NEWS, EXPERIENCE, PUBS and PATENTS.
    To add a news item: add one line to NEWS (newest first).
+     Keep about the last 12 months; badges on the papers hold older highlights.
      Link a paper with <a href="#its-id">, using the paper's id below.
    To add a paper: add one object to PUBS (newest first).
      - id:        short anchor name, e.g. "rigpapr" (page.html#rigpapr)
@@ -264,22 +286,38 @@
   const ME = "Shichong Peng";
 
   const NEWS = [
+    ["Dec 2026", `Two papers, <a href="#latent-dynamics"><b>Latent Dynamics</b></a> and <a href="#papr-cut"><b>PAPR-Cut</b></a>, accepted to <b>3DV 2027</b>!`],
     ["Sep 2026", `<a href="#rigpapr"><b>RigPAPR</b></a> accepted to <b>NeurIPS 2026</b>!`],
     ["Jul 2026", `Two co-authored papers, <a href="#intrinsic-papr"><b>Intrinsic PAPR</b></a> and <a href="#pcore"><b>P-CORE</b></a>, accepted to <b>ECCV 2026</b>. Congrats to Alireza and Yanshu for leading them!`],
-    ["Dec 2025", `Completed a Research Scientist internship at <b>Meta Reality Labs</b> (Codec Avatars).`],
-    ["Oct 2025", `<a href="#papr-upclose"><b>PAPR Up-close</b></a> accepted to <b>3DV 2026</b>. Congrats to Yanshu for leading it!`],
-    ["Apr 2024", `<a href="#papr-in-motion"><b>PAPR in Motion</b></a> selected as a <b>CVPR 2024 Highlight</b>.`],
-    ["Sep 2023", `<a href="#papr"><b>PAPR</b></a> selected as a <b>NeurIPS 2023 Spotlight</b>.`],
+  ];
+
+  /* Industry internships, newest first. links: anchors to the work on this page. */
+  const EXPERIENCE = [
+    {
+      org: "Meta Reality Labs · Codec Avatars",
+      logo: "assets/img/logos/meta.svg",
+      role: "Research Scientist Intern",
+      people: "Host: Christian Häne",
+      when: "May – Dec 2025",
+      links: [["Paper","#latent-dynamics"]],
+    },
+    {
+      org: "Qualcomm AI Research",
+      logo: "assets/img/logos/qualcomm.svg",
+      role: "Research Intern",
+      people: "Mentors: Hong Cai, Fatih Porikli",
+      when: "May – Aug 2021",
+      links: [["Patent","#depth-completion-patent"]],
+    },
   ];
 
   const PUBS = [
     {
       id: "latent-dynamics",
-      title: "Latent Dynamics for Full Body Avatar Animation",
+      title: "Physics-inspired Latent Dynamics for Full Body Avatar Animation with Loose Clothing",
       tldr: "A learned latent dynamics model makes loose clothing on photoreal avatars move with momentum and motion history, not just pose.",
       authors: [ME,"Chengxiang Yin","Fei Jiang","Zhongshi Jiang","Lingchen Yang","Qingyang Tan","Amin Jourabloo","Jason Saragih","Ke Li","Christian Häne"],
-      venue: "Preprint, 2026",
-      badge: "Preprint", badgeSub: true,
+      venue: "3DV 2027",
       thumb: "assets/img/papers/latent-dynamics.png",
       links: [["Paper","https://arxiv.org/abs/2605.21478"]],
     },
@@ -291,7 +329,7 @@
       venue: "In submission, 2026",
       badge: "In submission", badgeSub: true,
       thumb: "assets/img/papers/pointweave.jpg",
-      links: [["Paper","https://zvict.github.io/papers/PointWeave/PointWeave.pdf"]],  // TODO: re-add ["Project","https://zvict.github.io/pointweave/"] once it is back up (404 on 2026-11-10)
+      links: [["Paper","https://zvict.github.io/papers/PointWeave/PointWeave.pdf"],["Project","https://zvict.github.io/pointweave/"]],
     },
     {
       id: "papr-cut",
@@ -299,8 +337,7 @@
       tldr: "A CUDA-accelerated neural point renderer that runs inside Blender: edit a captured scene with Blender's own tools and see the result in real time.",
       authors: ["Alireza Moazeni","George Shramko*",ME+"*","Yanshu Zhang","Ke Li"],
       note: "* equal contribution",
-      venue: "In submission, 2026",
-      badge: "In submission", badgeSub: true,
+      venue: "3DV 2027",
       thumb: "assets/img/papers/papr-cut.gif",
     },
     {
@@ -449,6 +486,13 @@
       </div>
     </article>`;
   };
+  document.getElementById("exp").innerHTML = EXPERIENCE.map(e => `<div class="exp-row">
+      <div class="exp-logo-col"><img class="exp-logo" src="${e.logo}" alt="${esc(e.org.split(" ")[0])} logo"></div>
+      <div>
+        <p class="exp-head"><span class="exp-org">${esc(e.org)}</span><span class="exp-when">${esc(e.when)}</span></p>
+        <p class="exp-meta">${esc(e.role)} · ${esc(e.people)}${(e.links||[]).map(([l,u]) => ` · <a href="${u}">${esc(l)}</a>`).join("")}</p>
+      </div>
+    </div>`).join("");
   document.getElementById("pubs").innerHTML = PUBS.map(pubHTML).join("");
   document.getElementById("patents").innerHTML = PATENTS.map(pubHTML).join("");
 
